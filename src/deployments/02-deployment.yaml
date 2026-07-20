@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: clipper
+    kind: cuaca-bmkg-api-service
+  name: cuaca-bmkg-api-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: clipper
+      kind: cuaca-bmkg-api-service
+  template:
+    metadata:
+      labels:
+        app: clipper
+        kind: cuaca-bmkg-api-service
+    spec:
+      containers:
+      - name: cuaca-bmkg-api-service
+        image: 192.168.202.50/clipper/smart-crawler/bmkg/forecast_api:1.0
+        imagePullPolicy: Always
+        command:
+          - /bin/sh
+          - '-c'
+          - | 
+            python api.py '--apps=forecast_bmkg'
+        livenessProbe:
+          initialDelaySeconds: 30
+          periodSeconds: 60
+          tcpSocket:
+            port: 8000
+          timeoutSeconds: 5
+        ports:
+        - containerPort: 8000
+          name: api
+        volumeMounts:
+        - mountPath: /app/config.ini
+          name: config
+          subPath: config.ini
+        - mountPath: /app/logging.yaml
+          name: config
+          subPath: logging.yaml
+      volumes:
+      - configMap:
+          name: config-cuaca-bmkg-api
+        name: config

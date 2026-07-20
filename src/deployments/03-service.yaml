@@ -1,0 +1,15 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: cuaca-bmkg-api-service
+spec:
+  selector:
+    app: clipper
+    kind: cuaca-bmkg-api-service
+  ports:
+  - protocol: TCP
+    port: 8000
+    targetPort: 8000
+    nodePort: 31885
+    name: api
+  type: NodePort

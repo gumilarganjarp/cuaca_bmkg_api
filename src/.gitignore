@@ -1,0 +1,11 @@
+# Python
+.idea/*
+*.pyc
+*.ini
+*.log
+*.log.*
+.fuse_hidden*
+venv/
+venv-dev/
+!test
+test*.*

@@ -1,0 +1,11 @@
+PyYAML==5.3.1
+urllib3==1.25.11
+Faker
+loguru
+jmespath
+stem
+httpx[socks]
+requests~=2.32.3
+uvicorn~=0.32.0
+fastapi~=0.115.4
+pydantic~=2.9.2
